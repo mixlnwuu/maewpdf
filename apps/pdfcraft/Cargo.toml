@@ -14,7 +14,7 @@ workspace = true
 # Thai edition: the edition keeps this check (it asks maewpdf/maewpdf) instead of craft-update.
 ureq = { version = "3.4", default-features = false, features = ["rustls-no-provider", "_ring"] }
 # Thai edition: checks a downloaded update against its release's SHA-256.
-sha2 = "0.10"
+sha2 = "0.11"
 rustls-native-certs = "0.8"
 pdfcraft-ui-egui = { workspace = true }
 # `build_info`: the version and compile-time build label for `--version` and the log.
@@ -64,7 +64,7 @@ winsafe = { version = "0.0.29", default-features = false, features = ["user", "a
 # Settings ▸ Accessibility ▸ Visual effects ▸ Animation effects (src/motion.rs), through WinRT's
 # `UISettings`, whose bindings are safe to call (winsafe's `SystemParametersInfo` is an unsafe
 # fn). Already in the tree through wgpu's DX12 backend; this adds one small namespace to it.
-windows = { version = "0.62", default-features = false, features = ["std", "UI_ViewManagement"] }
+windows = { version = "0.101", default-features = false, features = ["std", "UI_ViewManagement"] }
 # Single instance (#282): later launches hand their files to the running app over a Unix domain
 # socket. `std` has no Unix sockets on Windows, and calling Winsock directly needs unsafe, which
 # our workspace forbids. Already in the lockfile through zbus; pinned exactly, review before bumping.
